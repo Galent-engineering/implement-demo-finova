@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finova Financial - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Root Variables - Finova Brand Colors */
+        :root {
+            --finova-orange: #FF6A35;
+            --finova-orange-light: #FF8B66;
+            --finova-orange-dark: #E55A2B;
+            --finova-blue: #1E88E5;
+            --finova-blue-dark: #1565C0;
+            --finova-gray-dark: #424242;
+            --finova-gray-medium: #757575;
+            --finova-gray-light: #E0E0E0;
+            --finova-gray-lighter: #F5F5F5;
+            --white: #FFFFFF;
+            --success-green: #4CAF50;
+            --error-red: #F44336;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--finova-gray-dark);
+            background: linear-gradient(135deg, var(--finova-orange) 0%, var(--finova-blue) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .login-container {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo h1 {
+            color: var(--finova-orange);
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 0;
+        }
+
+        .logo p {
+            color: var(--finova-gray-medium);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-top: -0.5rem;
+        }
+
+        .login-form-container {
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--finova-gray-medium);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--finova-gray-light);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--finova-blue);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--finova-gray-medium);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--finova-gray-medium);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin-right: 0.5rem;
+            accent-color: var(--finova-blue);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: var(--finova-blue);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .login-btn:hover {
+            background: var(--finova-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .forgot-link {
+            color: var(--finova-blue);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--finova-gray-light);
+            color: var(--finova-gray-medium);
+            font-size: 0.9rem;
+        }
+
+        .signup-link-text {
+            color: var(--finova-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signup-link-text:hover {
+            text-decoration: underline;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert.show {
+            display: flex;
+        }
+
+        .alert-error {
+            background-color: #FFEBEE;
+            color: var(--error-red);
+            border: 1px solid #FFCDD2;
+        }
+
+        .alert-success {
+            background-color: #E8F5E8;
+            color: var(--success-green);
+            border: 1px solid #A5D6A7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Finova Financial Branding -->
+        <div class="login-header">
+            <div class="logo">
+                <h1>FINOVA</h1>
+                <p>FINANCIAL</p>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="login-form-container">
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <!-- Username Field -->
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" 
+                           id="username" 
+                           name="username" 
+                           class="form-input" 
+                           placeholder="Enter your username" 
+                           required />
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="password-container">
+                        <input type="password" 
+                               id="password" 
+                               name="password" 
+                               class="form-input" 
+                               placeholder="Enter your password" 
+                               required />
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="far fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me Checkbox -->
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="remember-me" id="rememberMe">
+                        <span>Remember Me</span>
+                    </label>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorAlert" class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="errorMessage"></span>
+                </div>
+
+                <!-- Success Message -->
+                <div id="successAlert" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="successMessage"></span>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-btn">Log In</button>
+
+                <!-- Forgot Password Link -->
+                <div class="forgot-password">
+                    <a href="#" class="forgot-link" onclick="showMessage('Password reset functionality coming soon!', 'success'); return false;">Forgot Password?</a>
+                </div>
+
+                <!-- Sign Up Link -->
+                <div class="signup-link">
+                    <span>Don't have an account? </span>
+                    <a href="#" class="signup-link-text" onclick="showMessage('Sign up functionality coming soon!', 'success'); return false;">Sign Up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Handle login form submission
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple demo validation
+            if (username === 'demo' && password === 'password') {
+                showMessage('Login successful! Welcome to Finova Financial.', 'success');
+            } else if (username === 'chris.smith' && password === 'password') {
+                showMessage('Welcome back, Chris Smith!', 'success');
+            } else {
+                showMessage('Invalid username or password. Try demo/password', 'error');
+            }
+        }
+
+        // Show alert messages
+        function showMessage(message, type) {
+            // Hide all alerts first
+            document.getElementById('errorAlert').classList.remove('show');
+            document.getElementById('successAlert').classList.remove('show');
+            
+            // Show the appropriate alert
+            if (type === 'error') {
+                document.getElementById('errorMessage').textContent = message;
+                document.getElementById('errorAlert').classList.add('show');
+            } else {
+                document.getElementById('successMessage').textContent = message;
+                document.getElementById('successAlert').classList.add('show');
+            }
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                document.getElementById('errorAlert').classList.remove('show');
+                document.getElementById('successAlert').classList.remove('show');
+            }, 5000);
+        }
+
+        // Demo users information
+        console.log('=== Finova Financial Demo ===');
+        console.log('Demo users for testing:');
+        console.log('1. Username: demo, Password: password');
+        console.log('2. Username: chris.smith, Password: password');
+    </script>
+</body>
+</html>
+
